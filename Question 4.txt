@@ -1,0 +1,76 @@
+Question 4: When the Assistant Gives a Wrong Answer
+A secondary school builds an admissions assistant using RAG to answer parent questions about entrance exam dates, boarding fees, and uniform rules. During testing, a parent asks about JSS1 boarding fees, and the assistant replies with an outdated fee from two years ago even though the new 2026 fee sheet was loaded into the system.
+
+Based on how RAG pipelines work in production, explain what likely went wrong during retrieval and what habits the engineering team should apply to keep chunking, metadata tracking, and debugging reliable.
+
+-----------------------------------------------------------------------------------------------------------------------------
+							#Solution
+-----------------------------------------------------------------------------------------------------------------------------
+
+What likely went wrong, and what engineering practices should the team follow?
+
+The most likely problem is that the RAG application retrieved an outdated document chunk instead of the latest 2026 fee information.
+
+Even though the new fee sheet was uploaded, the system may still be retrieving old information.
+
+Several things could have gone wrong:
+A. Poor retrieval
+The vector database might have returned the old fee chunk because its wording was more semantically similar to the parent's question.
+
+For example:
+- Old chunk: JSS1 boarding fee – 2024.
+- New chunk: JSS1 boarding fee – 2026.
+If the system does not properly distinguish between these documents, it may retrieve the wrong one.
+
+B. Missing metadata
+Metadata provides additional information about each stored chunk.
+
+For example:
+Example of document metadata
+metadata = {    "school": "ABC School",    "category": "boarding_fees",    "class": "JSS1",    "year": 2026,    "status": "current",    "source": "2026_fee_schedule.pdf"}
+
+
+
+Metadata helps the retrieval system identify which document is relevant and current.
+If the system does not track document years, classes and status, it may retrieve outdated information.
+C. Old embeddings were not updated
+Uploading a new document does not automatically guarantee that the old document's vectors are replaced.
+
+The engineering team may have:
+- Uploaded the 2026 fee sheet.
+- Generated new embeddings.
+- Stored them in the database.
+- But failed to remove or deactivate the old 2024 fee chunks.
+As a result, both old and new information remain searchable.
+D. Incorrect chunking
+The fee information may have been split incorrectly.
+
+For example, the chunk containing "JSS1 boarding fees" may have been separated from the year or effective date.
+
+This can make it difficult for the retrieval system to understand which fee belongs to which academic year.
+E. Good engineering habits to prevent these problems
+Engineering practice	Why it matters
+Consistent chunking	Keeps related information together.
+Metadata tracking	Identifies document year, class and category.
+Version control	Distinguishes old documents from new documents.
+Remove outdated chunks	Prevents obsolete information from being retrieved.
+Test retrieval results	Confirms that the correct chunks are returned.
+Maintain source references	Makes it possible to trace answers back to documents.
+Monitor system logs	Helps identify retrieval and indexing errors.
+
+F. How should the team debug the problem?
+The team should investigate the RAG pipeline step by step:
+1. Check document ingestion: Confirm that the 2026 fee sheet was successfully uploaded and processed.
+2. Check chunking: Confirm that the JSS1 fee information and its effective year remain together.
+3. Check embeddings: Confirm that the new chunks were converted into vectors successfully.
+4. Check the vector database: Confirm that the 2026 chunks exist and the old chunks are removed or marked outdated.
+5. Check retrieval: Run the parent's exact question and inspect which chunks are returned.
+6. Check generation: Confirm that the LLM is instructed to use the retrieved current information and not rely on outdated knowledge.
+The system should also use metadata filters such as:
+filter = {    "class": "JSS1",    "year": 2026,    "status": "current"}
+
+
+
+This helps restrict retrieval to the correct information, assuming the database supports these metadata filters.
+
+Conclusion: RAG systems can still produce incorrect answers when retrieval, chunking, metadata or document updates are poorly managed. A reliable engineering team must regularly test retrieval, maintain document versions and trace AI responses back to their original sources.

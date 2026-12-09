@@ -1,0 +1,50 @@
+Question 2: Different Words, Same Meaning
+At a diagnostic clinic, the official Standard Operating Procedure (SOP) states: "Patients scheduled for morning lipid profiling must avoid all food and sweetened drinks for 8 hours before sample collection."
+
+A patient walks up to the reception desk and asks: "How early should I stop eating before my blood cholesterol test tomorrow?"
+
+Explain why a traditional keyword or SQL database lookup might struggle with this question, and how embeddings and a vector database match the patient's question to the right clinic rule.
+-----------------------------------------------------------------------------------------------------------------------------
+							#Solution
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+Why might traditional keyword or SQL searches struggle, and how do embeddings and vector databases solve this?
+
+A traditional keyword search looks for matching words or phrases in a database.
+
+For example, the clinic's official SOP contains:
+
+"Patients scheduled for morning lipid profiling must avoid all food and sweetened drinks for 8 hours before sample collection."
+
+However, the patient asks:
+
+"How early should I stop eating before my blood cholesterol test tomorrow?"
+
+The two statements communicate similar meanings but use different words.
+
+A traditional keyword search might struggle because:
+- The SOP uses "lipid profiling", while the patient says "blood cholesterol test".
+- The SOP says "avoid all food", while the patient says "stop eating".
+- The patient uses conversational language rather than official medical terminology.
+A SQL database query that searches for exact matching phrases may therefore fail to find the correct information unless the system has additional synonym or full-text search logic.
+
+How embeddings solve the problem
+
+Embeddings convert text into numerical representations called vectors.
+
+These vectors capture semantic meaning, allowing an AI application to identify related information even when different words are used.
+
+The process works as follows:
+1. The clinic's SOP is divided into smaller chunks.
+2. An embedding model converts each chunk into a numerical vector.
+3. The vectors and their corresponding text are stored in a vector database such as ChromaDB or Pinecone.
+4. When the patient asks a question, the system converts that question into another vector.
+5. The vector database compares the question vector with the stored document vectors.
+6. It retrieves the most semantically similar information.
+
+Conclusion: Embeddings and vector databases enable semantic search. They help an AI application understand the meaning behind a question rather than depending only on exact keyword matches.
+
+Important safety consideration: Since this is a medical setting, the assistant should present the official clinic instruction and direct the patient to clinic staff if the instruction is unclear or their medical circumstances require individual advice.
+
+_____________________________________________________________________________________________________________________________

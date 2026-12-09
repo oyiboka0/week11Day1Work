@@ -1,0 +1,51 @@
+RAG and Vector Databases: Practical Field Assignment
+
+
+Question 1: The Pharmacy Counter Rules
+A neighborhood pharmacy in Aba wants an AI helper on their front desk computer so new sales attendants can check medication storage rules, prescription requirements, and return policies. An intern suggests pasting the pharmacy's entire 85-page supplier and operations manual into every single prompt sent to the language model.
+
+Explain why pasting the whole manual into every prompt causes problems in real software, and describe how Retrieval-Augmented Generation (RAG) handles a staff question differently across its three steps.
+-----------------------------------------------------------------------------------------------------------------------------
+						#Solution
+-----------------------------------------------------------------------------------------------------------------------------
+
+Why is pasting the entire 85-page manual into every prompt a problem, and how does RAG solve it?
+
+Pasting the entire 85-page manual into every prompt creates several problems in real software applications:
+1. High cost: Every time the AI receives the manual, it processes a large amount of text, increasing API usage and costs.
+2. Slow responses: Processing unnecessary information can make the AI take longer to respond.
+3. Context window limitations: AI models have limits on how much information they can process at once. A large manual may exceed those limits.
+4. Irrelevant information: The AI receives information that may have nothing to do with the staff member's question, making it harder to focus on the correct answer.
+5. Poor scalability: If many pharmacy attendants use the application simultaneously, repeatedly sending the entire manual becomes inefficient.
+How RAG solves the problem
+
+RAG stands for Retrieval-Augmented Generation. It allows an AI application to search for relevant information from external documents before generating an answer.
+
+RAG works in three main steps:
+
+Step 1: Retrieval
+
+The system searches the pharmacy manual and finds only the sections relevant to the staff member's question.
+
+For example, if an attendant asks, "How should insulin be stored?", the system retrieves the sections explaining insulin storage requirements.
+
+Step 2: Augmentation
+
+The retrieved information is added to the staff member's question and sent to the AI model as additional context.
+
+Instead of sending all 85 pages, the system sends only the relevant information.
+
+Step 3: Generation
+
+The AI uses the retrieved information to generate a clear answer based on the pharmacy's official policies.
+
+Conclusion: RAG makes the application more efficient by retrieving relevant information instead of repeatedly sending the entire manual to the AI model.
+
+
+_____________________________________________________________________________________________________________________________
+
+
+
+
+
+
